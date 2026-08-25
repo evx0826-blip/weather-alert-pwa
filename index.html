@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b5fff" />
+    <meta name="description" content="내 위치의 날씨 위험을 알려주는 설치형 웹앱" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>날씨 알리미</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <p class="eyebrow">OPEN-METEO WEATHER ALERTS</p>
+        <h1>날씨 알리미</h1>
+        <p class="subtitle">현재 위치의 비·추위·강풍 위험을 확인합니다.</p>
+      </header>
+
+      <section class="card controls" aria-label="알림 설정">
+        <button id="location-button" class="primary">내 위치로 날씨 확인</button>
+        <button id="notification-button" class="secondary">알림 허용하기</button>
+        <label class="interval-label">자동 새로고침
+          <select id="interval-select">
+            <option value="0">끔</option>
+            <option value="15">15분</option>
+            <option value="30" selected>30분</option>
+            <option value="60">1시간</option>
+          </select>
+        </label>
+      </section>
+
+      <p id="status" class="status" role="status">위치 권한을 허용하면 날씨를 확인합니다.</p>
+
+      <section id="weather-card" class="card weather hidden" aria-live="polite">
+        <div class="weather-heading">
+          <div><p id="place" class="place">현재 위치</p><h2 id="summary">날씨 정보</h2></div>
+          <span id="temperature" class="temperature">--°</span>
+        </div>
+        <dl class="metrics">
+          <div><dt>체감온도</dt><dd id="apparent">--</dd></div>
+          <div><dt>1시간 내 비</dt><dd id="rain">--</dd></div>
+          <div><dt>풍속</dt><dd id="wind">--</dd></div>
+        </dl>
+        <p id="updated" class="updated"></p>
+      </section>
+
+      <section id="alerts-card" class="card alerts hidden" aria-live="polite">
+        <h2>주의할 날씨</h2>
+        <ul id="alerts"></ul>
+      </section>
+
+      <footer>날씨 데이터: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · 예보는 실제 관측과 다를 수 있습니다.</footer>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

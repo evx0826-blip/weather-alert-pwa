@@ -1,0 +1,15 @@
+:root { font-family: system-ui, -apple-system, "Noto Sans KR", sans-serif; color: #10213d; background: #eef5ff; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: linear-gradient(145deg, #dcecff, #f8fbff 55%, #e3f5f5); }
+.app-shell { width: min(680px, calc(100% - 32px)); margin: 0 auto; padding: 54px 0 36px; }
+.eyebrow { margin: 0; font-size: .74rem; font-weight: 800; letter-spacing: .12em; color: #0b5fff; }
+h1 { margin: 8px 0 6px; font-size: clamp(2.2rem, 8vw, 3.4rem); letter-spacing: -.06em; }
+.subtitle, .status { color: #52637d; line-height: 1.6; }
+.card { margin-top: 18px; padding: 22px; border: 1px solid rgba(255,255,255,.75); border-radius: 20px; background: rgba(255,255,255,.86); box-shadow: 0 12px 36px rgba(35, 79, 140, .11); }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+button, select { font: inherit; border-radius: 12px; border: 0; padding: 13px 14px; cursor: pointer; font-weight: 700; }
+.primary { background: #0b5fff; color: white; }.secondary { background: #dceaff; color: #0847ba; }
+.interval-label { grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between; color: #52637d; font-size: .9rem; }.interval-label select { padding: 8px; border: 1px solid #d5dfec; background: white; }
+.weather-heading { display: flex; justify-content: space-between; align-items: center; }.place { margin: 0; color: #52637d; }.weather h2 { margin: 6px 0 0; font-size: 1.5rem; }.temperature { font-size: 3.5rem; font-weight: 800; letter-spacing: -.08em; color: #0b5fff; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 24px 0 6px; }.metrics div { padding: 12px; background: #f3f7fd; border-radius: 12px; }.metrics dt { font-size: .75rem; color: #66758d; }.metrics dd { margin: 5px 0 0; font-weight: 800; }.updated, footer { color: #66758d; font-size: .8rem; }.alerts h2 { margin-top: 0; }.alerts ul { margin: 0; padding-left: 20px; }.alerts li { margin: 10px 0; line-height: 1.5; }.hidden { display: none; } footer { margin: 26px 5px; line-height: 1.6; } a { color: #0b5fff; }
+@media (max-width: 440px) { .controls { grid-template-columns: 1fr; }.interval-label { grid-column: auto; }.metrics { grid-template-columns: 1fr; }.app-shell { padding-top: 34px; } }
